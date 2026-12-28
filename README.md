@@ -35,4 +35,4 @@ En Linux, si faltan dependencias del sistema, Playwright admite `npx playwright 
 
 </details>
 
-Diseño adaptado de [FernandoSilvaVera/Resume](https://github.com/FernandoSilvaVera/Resume). [Créditos y licencias](assets/NOTICE.txt).
+[Créditos y licencias](assets/NOTICE.txt).
