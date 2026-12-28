@@ -1,0 +1,69 @@
+/* Full Markdown edition: continuous reading on screen and natural A4 pagination. */
+.document {
+  max-width: 210mm;
+  padding: 44px 50px;
+  margin: 0 auto 32px;
+  background: white;
+  box-shadow: 0 6px 24px #0e453518;
+  font: 400 15px/1.6 InterCV, sans-serif;
+  color: #283f3a;
+  overflow-wrap: anywhere;
+}
+.document h1, .document h2, .document h3, .document h4 {
+  display: block;
+  line-height: 1.25;
+  margin: 1.25em 0 .4em;
+  letter-spacing: -.025em;
+  color: #15362f;
+  break-after: avoid;
+  scroll-margin-top: 20px;
+}
+.document h1 { font-size: 2.2em; margin: 0; }
+.document h2 { font-size: 1.5em; border-bottom: 1px solid #aacdc3; padding-bottom: .25em; }
+.document h2::after { display: none; }
+.document h3 { font-size: 1.14em; }
+.document h1 + p { color: #076451; font-size: 1.14em; margin: .25em 0 .6em; }
+.document p, .document ul, .document ol { margin: .6em 0; widows: 2; orphans: 2; }
+.document p { color: inherit; }
+.document strong { font-weight: 600; }
+.document h3 + p:has(strong:first-child) { break-after: avoid; }
+.document ul, .document ol { padding-left: 1.3em; }
+.document li { margin: .33em 0; break-inside: avoid; }
+.document li::marker { color: #0c735d; }
+.document a { color: #056451; text-decoration: underline; text-underline-offset: .15em; text-decoration-color: #7fb7a8; }
+.document a:hover { text-decoration-color: currentColor; }
+.document table { width: 100%; border-collapse: collapse; margin: .8em 0; }
+.document th, .document td { text-align: left; vertical-align: top; border-bottom: 1px solid #d5e4df; padding: .36em .5em; }
+.document th { color: #104c40; background: #edf6f3; font-weight: 600; }
+.document tr { break-inside: avoid; }
+.document td:first-child { width: 27%; font-weight: 500; }
+.document .contents { font-size: .93em; margin-top: 1.2em; padding: .7em 1em; background: #eff7f4; }
+.document pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.document .editions { display: none; }
+@media screen and (max-width: 830px) {
+  .document { padding: 26px clamp(18px, 6vw, 48px) 36px; font-size: 14px; }
+  .document h1 { font-size: 1.95em; }
+  .document table { font-size: .94em; }
+}
+@page { size: A4 portrait; margin: 11mm 13mm; }
+@media print {
+  :root[data-design="actual"] body { background: white; }
+  .document {
+    width: auto;
+    margin: 0;
+    max-width: none;
+    padding: 0;
+    box-shadow: none;
+    font-size: 9.5pt;
+    line-height: 1.28;
+    container-type: normal;
+  }
+  .document h1 { font-size: 2em; }
+  .document h2 { margin: .65em 0 .28em; font-size: 1.26em; padding-bottom: .18em; }
+  .document h3 { margin: .58em 0 .25em; font-size: 1.09em; }
+  .document p, .document ol, .document ul { margin-block: .27em; }
+  .document .contents { display: none; }
+  .document li { margin: .13em 0; }
+  .document table { margin-block: .45em; }
+  .document td, .document th { padding-block: .18em; line-height: 1.25; }
+}

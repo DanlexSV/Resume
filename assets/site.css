@@ -1,0 +1,72 @@
+/* Shared screen controls. The documents print independently of this navigation. */
+.bar {
+  box-sizing: border-box;
+  width: min(100%, 210mm);
+  padding-block: 18px;
+  margin-inline: auto;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  line-height: 1.2;
+  font-size: 14px;
+  font-weight: 500;
+}
+.toggle {
+  display: flex;
+  padding: 3px;
+  border-radius: 10px;
+  background: #dce8e4;
+}
+.bar a {
+  min-height: 38px;
+  padding: 0 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #35544d;
+  border-radius: 8px;
+}
+.toggle a[aria-current] {
+  background: white;
+  font-weight: 600;
+  color: #103c34;
+  box-shadow: 0 1px 5px #163d371c;
+}
+.bar .save {
+  background: #106751;
+  color: white;
+  min-height: 44px;
+  font-weight: 600;
+}
+.bar a:hover { background-color: #f5faf8; text-decoration: none; }
+.bar .save:hover { background: #123d36; }
+.bar a:focus-visible { outline: solid 3px #187ec0; outline-offset: 3px; }
+#perfil .contact a, #perfil .company-name, #perfil .work, #perfil .employer { overflow-wrap: anywhere; }
+#perfil .company-name { text-overflow: unset; white-space: normal; overflow: visible; }
+#perfil .skills .tools li { max-width: 100%; }
+#perfil .skill-details .skills .tools { padding-inline-end: 0; }
+@media screen and (max-width: 830px) {
+  .bar { padding: 12px clamp(12px, 3vw, 22px); font-size: 13px; }
+  .bar a { padding-inline: 12px; }
+}
+@media screen and (max-width: 410px) {
+  .bar { font-size: 12px; }
+  .bar a { padding-inline: 9px; gap: 5px; }
+  .save span { font-size: 0; }
+  .save b { font-size: 13px; }
+}
+@media screen and (max-width: 340px) {
+  .bar a { padding-inline: 7px; }
+}
+@media print {
+  .bar { display: none; }
+  #perfil .right { grid-area: 1 / 2; }
+  #perfil aside { grid-area: 1 / 1; }
+  #perfil .columns { align-items: start; }
+}
+@container (min-width: 210mm) {
+  #perfil aside { grid-area: 1 / 1; }
+  #perfil .right { grid-area: 1 / 2; }
+}

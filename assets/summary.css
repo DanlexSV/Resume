@@ -1,0 +1,1058 @@
+/* Layout adapted from FernandoSilvaVera/Resume. See NOTICE.txt. */
+:root {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  --page-width: 210mm;
+  --page-height: 297mm;
+  --sidebar-width: 236px;
+  --photo-size: 126px;
+  --photo-top: 36px;
+  --photo-gap: 20px;
+  --secondary: 12px;
+  --text: 13px;
+  --title: 15px;
+}
+
+/* Shared typography and vertical rhythm. */
+:root {
+  --body-leading: 1.5;
+  --font-body: Inter, sans-serif;
+  --font-heading: var(--font-body);
+
+  --name-size: 36px;
+  --name-weight: 680;
+  --name-tracking: -0.045em;
+  --name-leading: 1.15;
+  --role-size: 16px;
+  --role-weight: 550;
+  --role-tracking: -0.02em;
+  --role-gap: 6px;
+  --summary-size: 14px;
+  --summary-leading: 1.55;
+  --summary-gap: 12px;
+
+  --section-size: 19px;
+  --section-weight: 650;
+  --section-leading: 1.3;
+  --section-tracking: -0.035em;
+  --section-gap: 12px;
+
+  --entry-title-size: 14px;
+  --entry-title-leading: 1.35;
+  --entry-title-weight: 630;
+  --entry-title-tracking: -0.02em;
+  --entry-leading: 1.3;
+  --entry-space: 5px;
+  --description-size: var(--text);
+
+  --company-size: 13px;
+  --company-weight: 620;
+  --sector-size: var(--secondary);
+  --date-size: 11.5px;
+  --badge-size: 11px;
+  --badge-weight: 500;
+
+  --caption-size: 11px;
+  --caption-weight: 600;
+  --award-size: var(--title);
+  --award-weight: 600;
+  --award-detail-size: var(--secondary);
+  --skill-size: 12px;
+  --featured-skill-size: 11px;
+}
+
+/* The named container is inactive during A4 pagination. */
+@container cv (max-width: 830px) {
+  .sheet {
+    --name-size: clamp(19px, 6vw, 30px);
+    --role-size: 14px;
+    --summary-size: var(--title);
+    --entry-leading: 1.5;
+    --entry-title-size: var(--title);
+    --description-size: 14px;
+    --entry-space: 15px;
+    --skill-size: 13px;
+    --featured-skill-size: 13px;
+  }
+}
+:root {
+  --ink: #172f2c;
+  --surface: #123d36;
+  --accent: #166753;
+  --tint: #eff5f3;
+  --light: #a7d9c9;
+  --line: #d7e3df;
+  --soft: #526963;
+  --body: #374b48;
+  --muted: #e0ece9;
+  --muted2: #c1d9d3;
+  --canvas: #edf2f0;
+  --paper: #ffffff;
+  --panel: #f1f7f4;
+  --edge: #a7d6c9;
+  --highlight: #15a584;
+  --scale0: #e5edea;
+  --scale1: #bde3d5;
+  --scale2: #75c1a8;
+  --scale3: #339577;
+  --scale4: #115b49;
+}
+@font-face{font-family:InterCV;src:url('fonts/inter400.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:InterCV;src:url('fonts/inter500.ttf') format('truetype');font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:InterCV;src:url('fonts/inter600.ttf') format('truetype');font-style:normal;font-weight:600;font-display:swap}
+@font-face{font-family:InterCV;src:url('fonts/inter700.ttf') format('truetype');font-style:normal;font-weight:700;font-display:swap}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font: var(--text)/var(--body-leading) var(--font-body);
+  letter-spacing: -0.08px;
+  color: var(--ink);
+  background: var(--canvas);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+a:focus-visible {
+  outline: 3px solid #148af1;
+  outline-offset: 3px;
+}
+p {
+  color: var(--body);
+}
+b {
+  font-weight: 600;
+}
+.icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+.sheet {
+  max-width: var(--page-width);
+  margin: 0 auto 30px;
+  background: white;
+  box-shadow: 0 6px 24px #0e453518;
+}
+.columns {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  min-height: var(--page-height);
+  align-items: start;
+  background: linear-gradient(to right, var(--surface) var(--sidebar-width), transparent var(--sidebar-width));
+}
+.columns > [data-content] {
+  grid-area: 1 / 2;
+}
+main.measuring {
+  width: var(--page-width);
+  max-width: none;
+}
+.measuring .columns {
+  height: var(--page-height);
+}
+aside {
+  background: var(--surface);
+  color: white;
+  padding: var(--photo-top) 21px 28px;
+}
+.pic {
+  overflow: hidden;
+  background: #e6efdf;
+  border-radius: 50%;
+  width: var(--photo-size);
+  height: var(--photo-size);
+  margin: 0 auto var(--photo-gap);
+}
+.pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cap {
+  font-size: var(--caption-size);
+  font-weight: var(--caption-weight);
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+aside .cap,
+aside .icon {
+  color: var(--light);
+}
+aside p {
+  color: var(--muted);
+}
+.group + .group,
+.group + .sidebar-details {
+  border-top: 1px solid #ffffff30;
+  margin-top: 22px;
+  padding-top: 22px;
+}
+.contact > *,
+.cert {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  overflow-wrap: anywhere;
+}
+.contact {
+  font-size: var(--contact-size, inherit);
+}
+.contact > * + * {
+  margin-top: var(--contact-gap, 10px);
+}
+.contact .icon {
+  width: var(--contact-icon, 16px);
+  height: var(--contact-icon, 16px);
+}
+.distinction + .distinction {
+  margin-top: 20px;
+  padding-top: 0;
+  border-top: 0;
+}
+.distinction .cap {
+  margin-bottom: 4px;
+}
+.cert .icon {
+  width: 22px;
+  height: 22px;
+}
+.cert b {
+  font-weight: var(--award-weight);
+  font-size: var(--award-size);
+  letter-spacing: -0.02em;
+}
+.cert p {
+  font-size: var(--award-detail-size);
+  color: var(--muted2);
+}
+aside .muted {
+  color: var(--muted2);
+  font-size: var(--secondary);
+}
+.skills > div + div {
+  margin-top: 16px;
+}
+.muted {
+  margin-top: 2px;
+}
+
+@media screen {
+  .contacts.print-site,
+  .contact .print-site {
+    display: none;
+  }
+}
+
+/* Reserve the same compact portrait slot on every A4 sheet. */
+@container (min-width: 210mm) {
+  :root[data-featured-skills]:not([data-header="wide"]) .sheet aside {
+    padding-top: var(--featured-photo-top, 26px);
+
+    .pic {
+      width: var(--featured-photo-size, 112px);
+      height: var(--featured-photo-size, 112px);
+      margin-bottom: 18px;
+    }
+  }
+  :root[data-featured-skills]:not([data-header="wide"]) #perfil aside {
+    padding-bottom: 26px;
+    .contact > * + * {
+      margin-top: 7px;
+    }
+    .group + :is(.group, .sidebar-details) {
+      margin-top: 15px;
+      padding-top: 15px;
+    }
+    .distinction + .distinction {
+      padding-top: 0;
+    }
+    .skills > div + div {
+      margin-top: 11px;
+    }
+    .skills .tools {
+      row-gap: 5px;
+    }
+    .skills li {
+      font-size: var(--sidebar-skill-size, 12px);
+    }
+  }
+}
+
+.languages ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.languages li + li {
+  margin-top: 4px;
+}
+.right {
+  padding: 32px 32px 22px;
+}
+.name {
+  font-family: var(--font-heading);
+  font-size: var(--name-size);
+  font-weight: var(--name-weight);
+  letter-spacing: var(--name-tracking);
+  line-height: var(--name-leading);
+}
+.name span {
+  color: var(--accent);
+}
+.role {
+  margin-top: var(--role-gap);
+  font-size: var(--role-size);
+  font-weight: var(--role-weight);
+  letter-spacing: var(--role-tracking);
+  color: var(--accent);
+}
+.bio {
+  margin-top: var(--summary-gap);
+  font-size: var(--summary-size);
+  line-height: var(--summary-leading);
+}
+.right section:where(:not(:first-child)) {
+  margin-top: var(--section-gap);
+}
+h2 {
+  font-family: var(--font-heading);
+  break-after: avoid;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: var(--section-size);
+  line-height: var(--section-leading);
+  font-weight: var(--section-weight);
+  letter-spacing: var(--section-tracking);
+  margin-bottom: 8px;
+}
+h2 .icon {
+  width: 21px;
+  height: 21px;
+  color: var(--accent);
+  margin-right: -6px;
+}
+.freelance {
+  scroll-margin-top: 20px;
+}
+.freelance img {
+  border-radius: 3px;
+}
+.monogram {
+  flex: 0 0 18px;
+  line-height: 18px;
+  text-align: center;
+  font-size: 10px;
+  border-radius: 4px;
+  background: var(--tint);
+}
+h2::after {
+  content: "";
+  height: 1px;
+  background: var(--line);
+  flex: 1;
+}
+h3 {
+  font-size: var(--title);
+  font-weight: 630;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+.timeline article {
+  display: grid;
+  grid-template-columns: 152px minmax(0, 1fr);
+  gap: 12px;
+  line-height: var(--entry-leading);
+  break-inside: avoid;
+  scroll-margin-top: 20px;
+}
+.timeline article ~ article {
+  margin-top: var(--entry-space);
+  border-top: 1px solid var(--line);
+  padding-top: var(--entry-space);
+}
+.employer {
+  color: var(--soft);
+  font-size: var(--secondary);
+}
+.company,
+.employer h3 {
+  color: var(--accent);
+  font-size: var(--company-size);
+  line-height: 1.3;
+  font-weight: var(--company-weight);
+  letter-spacing: -0.025em;
+}
+.employer h3 {
+  font-size: var(--project-size, var(--company-size));
+}
+.company {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-inline-end: 4px;
+}
+.company-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.company img {
+  flex: none;
+  object-fit: contain;
+}
+.sector {
+  font-size: var(--sector-size);
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 1px;
+}
+.sector svg {
+  flex: none;
+  width: 18px;
+  height: 1.3em;
+  padding: 1px 2px;
+}
+.dates {
+  display: block;
+  margin-top: 1px;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--date-size);
+}
+.work h3 {
+  font-weight: var(--entry-title-weight);
+  line-height: var(--entry-title-leading);
+  letter-spacing: var(--entry-title-tracking);
+  margin-bottom: 2px;
+  font-size: var(--entry-title-size);
+}
+.work p {
+  font-size: var(--description-size);
+  line-height: var(--description-leading, inherit);
+  text-wrap: pretty;
+}
+.employer a {
+  text-decoration: underline;
+  text-decoration-color: var(--edge);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.employer a:hover {
+  text-decoration-color: currentColor;
+}
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  list-style: none;
+  margin-top: 3px;
+}
+#cv-icons {
+  position: absolute;
+}
+.tools li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  background: var(--tint);
+  color: var(--accent);
+  border-radius: 4px;
+  font-size: var(--badge-size);
+  font-weight: var(--badge-weight);
+  line-height: 1.3;
+  padding: 1px 5px;
+}
+.tools svg {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+.skills .tools {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 6px;
+  margin-top: 8px;
+}
+.skills .tools li {
+  line-height: 1.4;
+  gap: 5px;
+  background: none;
+  color: var(--muted);
+  padding: 0;
+  font-size: var(--skill-size);
+  font-weight: 450;
+}
+.skills svg {
+  width: 14px;
+  height: 14px;
+  background: white;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px white;
+}
+[data-featured-skills] .skills > div + div {
+  margin-top: 16px;
+}
+[data-featured-skills] .skills .tools {
+  column-gap: 3px;
+  margin-top: 6px;
+}
+[data-featured-skills] .skills .tools li {
+  font-size: var(--featured-skill-size);
+  gap: 4px;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+[data-featured-skills] .skills .tools svg {
+  width: 12px;
+  height: 12px;
+}
+.skills .competencies {
+  display: grid;
+  gap: 5px;
+  margin-top: 6px;
+  min-width: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: var(--skill-size);
+  line-height: 1.4;
+}
+.skills .competencies li {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  overflow-wrap: anywhere;
+}
+.skills .competencies svg {
+  flex: none;
+  align-self: flex-start;
+  margin-top: 0.15em;
+  color: inherit;
+  background: none;
+  box-shadow: none;
+}
+.skills .competencies:has(svg) li:not(:has(svg))::before {
+  content: "";
+  flex: 0 0 14px;
+}
+.education .cap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.education .cap .icon {
+  color: inherit;
+  width: 20px;
+  height: 20px;
+}
+.institution,
+.qualification {
+  overflow-wrap: anywhere;
+}
+.qualification + .qualification {
+  margin-top: 14px;
+}
+.qualification img {
+  vertical-align: middle;
+  margin-inline-end: 6px;
+  object-fit: contain;
+  background: white;
+  border-radius: 3px;
+  padding: 1px;
+}
+.qualification b {
+  display: block;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.study-period {
+  display: block;
+  font-variant-numeric: tabular-nums;
+  margin-top: 3px;
+  font-size: var(--secondary);
+}
+.education .work h3 {
+  text-wrap: balance;
+}
+.contributions {
+  margin-top: 17px;
+}
+.contributions b {
+  font-weight: 550;
+}
+.calendar {
+  margin-top: 8px;
+  padding: 10px 11px 8px;
+  background: color-mix(in srgb, var(--tint) 55%, white);
+  border-radius: 6px;
+}
+.calendar img, .calendar-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.calendar-grid {
+  position: relative;
+  cursor: crosshair;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.calendar-grid:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.day-marker,
+.day-tip {
+  pointer-events: none;
+  position: absolute;
+}
+.day-marker {
+  width: calc(100% * 8 / 562);
+  aspect-ratio: 1;
+  border-radius: 2px;
+  outline: 1.5px solid var(--ink);
+  transform: translate(-50%, -50%);
+}
+.day-tip {
+  transform: translate(-50%, calc(-100% - 10px));
+  padding: 6px 10px;
+  background: var(--ink);
+  color: white;
+  font-size: 12px;
+  white-space: nowrap;
+  border-radius: 6px;
+}
+@media screen {
+  .contributions {
+    position: relative;
+  }
+  .day-controls:not([hidden]) {
+    position: absolute;
+    inset-inline: 0;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    gap: 6px;
+    margin-top: 6px;
+    font-size: 13px;
+  }
+}
+.day-controls button {
+  flex: 0 0 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--tint);
+  color: var(--surface);
+  font: inherit;
+  font-size: 25px;
+}
+.day-controls button:disabled {
+  opacity: 0.4;
+}
+.calendar-footer,
+.scale {
+  display: flex;
+  align-items: center;
+}
+.calendar-footer {
+  justify-content: space-between;
+  color: var(--soft);
+  font-size: 11px;
+  margin: 4px 0 0 5%;
+}
+.scale {
+  gap: 3px;
+}
+.scale i {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--scale0);
+}
+.scale i:nth-child(2) { background: var(--scale1); }
+.scale i:nth-child(3) { background: var(--scale2); }
+.scale i:nth-child(4) { background: var(--scale3); }
+.scale i:nth-child(5) { background: var(--scale4); }
+/* Apply the narrow layout after measuring A4 breaks. */
+main {
+  container-type: inline-size;
+}
+@media screen {
+  main:not(.measuring) {
+    container-name: cv;
+  }
+}
+@media screen and (max-width: 830px) {
+  main {
+    max-width: 620px;
+    margin: auto;
+    padding-bottom: calc(60px + env(safe-area-inset-bottom));
+  }
+}
+@container cv (max-width: 830px) {
+  .day-controls:not([hidden]) {
+    position: static;
+  }
+  .sheet + .sheet .pic {
+    grid-column: 1/-1;
+    padding: 16px;
+  }
+  .work h3 {
+    margin-bottom: 5px;
+  }
+  .tools {
+    margin-top: 7px;
+  }
+  h2 {
+    margin-bottom: 14px;
+  }
+  /* Keep the last skill clear of the floating download button. */
+  .skill-details .skills :is(.tools, .competencies) {
+    padding-inline-end: calc(48px + env(safe-area-inset-right));
+  }
+  .skills .tools {
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  }
+  .skills .competencies li,
+  .skills .tools li {
+    color: var(--body);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .skills svg {
+    background: none;
+    box-shadow: none;
+  }
+  .sidebar-details {
+    display: contents;
+  }
+  .sheet {
+    margin-bottom: 16px;
+  }
+  .columns {
+    display: grid;
+    min-height: auto;
+    align-items: stretch;
+    background: none;
+    grid-template-columns: 106px minmax(0, 1fr);
+  }
+  aside,
+  .right {
+    display: contents;
+  }
+  .pic {
+    grid-area: 1/1;
+    margin: 0;
+    width: auto;
+    height: auto;
+    display: grid;
+    place-items: center;
+    border-radius: 0;
+    background: var(--surface);
+    padding-left: 16px;
+  }
+  .pic img {
+    width: 86px;
+    height: 86px;
+    border-radius: 50%;
+  }
+  header {
+    grid-area: 1/2;
+    color: white;
+    background: var(--surface);
+    padding: 26px 14px;
+  }
+  .name span,
+  .role {
+    color: var(--light);
+  }
+  .role .specialty {
+    display: inline-block;
+  }
+  .group,
+  .bio,
+  .right section {
+    grid-column: 1/-1;
+  }
+  .group {
+    background: var(--tint);
+    color: var(--ink);
+    padding: 18px 22px;
+    order: 5;
+  }
+  .group:not(.contacts, .distinction) .cap {
+    color: var(--accent);
+  }
+  .group:not(.distinction) p {
+    color: var(--body);
+  }
+  .group + .group {
+    margin: 0;
+    border-color: var(--line);
+  }
+  .distinction,
+  .contacts {
+    order: 0;
+    background: var(--surface);
+    color: white;
+  }
+  .group + .distinction {
+    border-color: #ffffff30;
+    padding: 10px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .distinction .cap {
+    margin: 0;
+  }
+  .distinction .cert {
+    width: 53%;
+    min-height: 36px;
+  }
+  .contacts {
+    padding: 0 22px 18px;
+  }
+  .contacts .cap {
+    display: none;
+  }
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+  }
+  .contact > * {
+    gap: 6px;
+    min-height: 26px;
+  }
+  .contact > * + * {
+    margin: 0;
+  }
+  .bio {
+    order: 1;
+    margin: 22px 22px 0;
+  }
+  .contributions {
+    grid-column: 1/-1;
+    order: 2;
+    margin: 18px 22px 0;
+  }
+  .calendar {
+    padding: 9px 7px;
+  }
+  .calendar-footer {
+    margin-left: 0;
+    font-size: 10px;
+  }
+  .right section {
+    order: 3;
+    margin: 26px 22px 0;
+  }
+  .right section:last-of-type {
+    margin-bottom: 26px;
+  }
+}
+@container cv (max-width: 510px) {
+  .role .specialty {
+    display: block;
+  }
+  .role .specialty span {
+    display: none;
+  }
+}
+@container cv (max-width: 530px) {
+  .timeline article {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  .employer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1px 8px;
+  }
+  .sector,
+  .dates {
+    margin: 0;
+  }
+  .dates {
+    flex-basis: 100%;
+  }
+}
+@container cv (max-width: 380px) {
+  .contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 8px;
+  }
+  .contact [href^="mailto:"] {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .contact [href^="tel:"] {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+.pic .initials {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--ink);
+  background: var(--panel);
+  font-size: 32px;
+  font-weight: 650;
+}
+.sidebar-details:empty { display: none; }
+@container cv (max-width: 830px) {
+  .pic .initials { width: 60px; height: 60px; border-radius: 50%; font-size: 22px; }
+}
+@container cv (max-width: 830px) {
+  :root:not([data-header="wide"]) #perfil :is(.distinction, .featured-skills, .contributions) {
+    order: 4;
+  }
+  [data-featured-skills] .skills .tools {
+    grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  }
+}
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+@media print {
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  /* Chromium composites filtered badges as graphics in PDF. Keep this identity
+     filter so decorative letters stay visible without becoming separate words. */
+  .monogram,
+  .pic .initials {
+    filter: opacity(1);
+  }
+  body {
+    background: linear-gradient(to right, var(--surface) var(--sidebar-width), white var(--sidebar-width));
+  }
+  .sheet + .sheet {
+    break-before: page;
+  }
+  .columns {
+    /* Avoid a blank sheet from millimeter rounding. */
+    min-height: 0;
+    background: none;
+  }
+  .contact .screen-site,
+  .day-tip,
+  .day-marker,
+  .day-controls,
+  .download {
+    display: none;
+  }
+  .sheet {
+    background: transparent;
+    margin: 0;
+    box-shadow: none;
+  }
+}
+@container (min-width: 210mm) {
+  .sheet {
+    --entry-space: 11px;
+    --section-gap: 24px;
+    --description-size: 13.5px;
+    --description-leading: 1.4;
+    --summary-size: 13.5px;
+    --summary-leading: 1.45;
+    --section-size: 18px;
+  }
+  .right { padding-bottom: 40px; }
+  .contact > * { gap: 7px; }
+  .contact [href^="mailto:"] {
+    letter-spacing: -0.02em;
+    margin-right: -6px;
+  }
+}
+
+/* Classic uses the shared page geometry. */
+#perfil .featured-skills .skills > div + div {
+    margin-top: 17px;
+}
+.skill-details .skills > div + div {
+    margin-top: 22px;
+}
+
+/* Keep the approved Classic typography with the restored icon artwork. */
+:root[data-featured-skills] :is(#perfil,.sheet) .skills .tools li { font-weight: 500; }
+:root[data-featured-skills] :is(#perfil,.sheet) .tools li { letter-spacing: 0; }
+:root[data-featured-skills] :is(#perfil,.sheet) .skills .tools { column-gap: 5px; }
+/* Per-profile layout applied after generating the selected A4. */
+:root {--font-body:InterCV, sans-serif; --font-heading:InterCV, sans-serif;}
+@media print {
+  :root[data-design="actual"] body { background:linear-gradient(to right,#123d36 0,#123d36 236px,white 236px,white 100%); }
+  :root[data-design="actual"] .columns { background:none!important; }
+  :root[data-design="actual"] .columns aside {background:none;}
+}
+#perfil .contact a[href$="CV.md"] { color:#bbf6df; font-weight:650; text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
+#perfil .contact a[href$="CV.md"] svg {color:inherit}
+#perfil .contact .cv-link small {display:block; font-size:11.4px;line-height:1.55;letter-spacing:-.24px;font-weight:400;color:#e0ece9}
+#perfil .contact a[href$="CV.md"] {align-items:baseline; text-decoration:none;}
+#perfil .contact a[href$="CV.md"] svg {align-self:flex-start; margin-top:1.5px;}
+#perfil .contact .cv-link {text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;}
+#perfil .contact .cv-link small {display:block;text-decoration:none}
+#perfil .skills ul.agents { grid-template-columns: repeat(2, minmax(0,1fr)); gap:9px 5px; margin-top:9px; }
+#perfil .skills ul.agents li { font-size:13px; font-weight:550; gap:5px; line-height:1.4; white-space:nowrap; }
+#perfil .skills ul.agents svg {width:15px;height:15px;padding:1px;box-shadow:0 0 0 1px white;border-radius:2px;background:white}
+@container (min-width:210mm) {
+  :root[data-design="actual"] #perfil { --section-gap:18px; --entry-space:8px; --description-size:13.5px; --entry-leading:1.36; --summary-size:13.5px; --description-leading:1.36; --sidebar-skill-size:12px; }
+  :root[data-design="actual"] #perfil .right {padding:30px 28px 24px}
+  :root[data-design="actual"] #perfil .company-name { font-size:12.9px }
+  :root[data-design="actual"] #perfil .sidebar-details .skill-details > .cap {display:none}
+  :root[data-design="actual"][data-featured-skills] #perfil .featured-skills + .sidebar-details {border:0; margin-top:16px; padding-top:0;}
+  :root[data-design="actual"] #perfil .group .skills>div> b {font-weight:620;font-size:13.5px}
+  :root[data-design="actual"] #perfil .group .skills>div+div {margin-top:16px}
+  :root[data-design="actual"] #perfil .group .skills .tools:not(.agents) {row-gap:7px;column-gap:4px;}
+  :root[data-design="actual"][data-featured-skills] #perfil .featured-skills + .sidebar-details {padding-top:0!important;margin-top:18px!important}
+  :root[data-design="actual"][data-featured-skills] #perfil .featured-skills .skills ul.agents {row-gap:9px}
+  :root[data-design="actual"][data-featured-skills] #perfil .featured-skills .skills ul.agents li {font-size:13px;}
+  :root[data-design="actual"] #perfil .group .skills .tools:not(.agents) svg {width:13px;height:13px}
+  :root[data-design="actual"] #perfil .languages {margin-top:18px;padding-top:16px;}
+  :root[data-design="actual"] #perfil .right #projects .work p {text-wrap:pretty;}
+  :root[data-design="actual"] #perfil .work p {text-wrap:pretty}
+  :root[data-design="actual"] #perfil .right h3 {text-wrap:pretty}
+  :root[data-design="actual"] #perfil .skills .tools li {white-space:nowrap}
+  :root[data-design="actual"] #perfil .group .contact a[href^="mailto"] {font-size:12.65px;margin-right:0}
+}
+@container cv (max-width:830px) {
+  .bio {margin-bottom:20px;}
+  #perfil .skill-details .skills .tools{padding-right:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #perfil .contact .cv-link small {display:none;}
+  #perfil .contact a[href$="CV.md"] svg {align-self:center; margin-top:0;}
+  #perfil .contact a[href$="CV.md"] {align-items:center;}
+  #perfil .contact {column-gap:18px;}
+  #perfil .skills ul.agents {max-width:360px;gap:12px;}
+  :root[data-design="actual"][data-featured-skills] #perfil .featured-skills {order:2;}
+  #perfil .featured-skills .skills {display:grid;gap:15px}
+  #perfil .featured-skills .skills>div+div {margin-top:0;}
+  #perfil .skill-details .cap {display:none;}
+  #perfil .languages {padding-bottom:30px;}
+}
+@container cv (max-width:380px){
+  #perfil .contact a[href$="CV.md"]{grid-column:1/-1}
+  #perfil .contact a[href^="https://github.com/"]:not([href$="CV.md"]),#perfil .contact a[href*="linkedin.com"]{grid-column:1/-1;}
+}
