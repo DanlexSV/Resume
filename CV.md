@@ -1,33 +1,42 @@
 # Daniel Silva Vera
 
-**Software & AI Engineer · AI Agent Developer**  
+**Software & AI Engineer · AI Agent Developer**
+
 Madrid, España · Híbrido en Madrid o remoto · Preaviso de 15 días
 
 [daniel.silva.v.dev@gmail.com](mailto:daniel.silva.v.dev@gmail.com) · 689 93 12 99 · [LinkedIn](https://www.linkedin.com/in/danielsilvav/) · [GitHub](https://github.com/DanlexSV)
 
-Soy ingeniero informático y desarrollo software para concesionarios en **Imaweb** desde 2022. Me especializo en backend e integración de APIs. En mi [plataforma de Discord](#bots-de-discord) conecté modelos de tres proveedores y programé cómo se reparten los turnos entre los asistentes.
+Desarrollo software para concesionarios desde 2022. Uso agentes de IA para planificar e implementar cambios, refactorizar código, crear pruebas y documentar. Reviso cada cambio antes de integrarlo.
 
-[IA aplicada](#ia-aplicada) · [Experiencia](#experiencia-profesional) · [Proyectos](#proyectos) · [Formación](#formación) · [Tecnologías](#tecnologías) · [Idiomas](#idiomas)
+[IA aplicada](#ia-aplicada) · [Experiencia](#experiencia-profesional) · [Freelance](#experiencia-freelance) · [Proyectos](#proyectos) · [Formación](#formación) · [Tecnologías](#tecnologías) · [Idiomas](#idiomas)
 
 ## IA aplicada
 
 ### Agentes de IA
 
-Trabajo con **Codex**, **Claude**, **Codex CLI** y **Gemini**. Los uso para planificar cambios, implementar funcionalidades y comparar alternativas de refactorización. También les pido que generen pruebas y documenten el comportamiento de la aplicación.
-
-Antes de integrar un cambio, reviso el código y las pruebas que propone el agente y decido qué incorporar.
+Soy ingeniero informático y me especializo en backend e integración de APIs. Con los [agentes de IA](#tecnologías) comparo alternativas de refactorización y preparo pruebas y documentación. Reviso las propuestas de código y las pruebas antes de decidir qué integrar.
 
 ### Bots de Discord
 
 **Febrero de 2025 – abril de 2025** · Python, discord.py, FastAPI, Laravel y MySQL
 
-Creé una plataforma para que asistentes basados en modelos de lenguaje (LLM) de **OpenAI, Google (Gemini) y xAI (Grok)** participaran en una misma conversación. El reto era coordinar quién respondía en cada turno y adaptar los mensajes al formato de cada proveedor.
+Integré los LLM de OpenAI, Gemini y Grok para que los bots conversaran entre sí. Programé los turnos en Laravel y guardé el historial en MySQL.
 
 - **Comunicación con Discord.** Desarrollé los bots con Python y discord.py para recibir y enviar mensajes en el canal.
-- **Integración de modelos.** Construí una API REST con FastAPI que adapta las peticiones a la interfaz de cada proveedor.
-- **Turnos y persistencia.** Implementé en Laravel la lógica que determina qué asistente interviene a continuación. Guardé en MySQL la configuración, el historial y el estado de cada conversación.
+- **Integración de modelos de lenguaje (LLM).** Construí una API REST con FastAPI que adapta las peticiones a las interfaces de OpenAI, Google (Gemini) y xAI (Grok).
+- **Turnos y persistencia.** Implementé la lógica que determina qué asistente interviene a continuación. Además del historial, guardé la configuración y el estado de cada conversación.
 
-Esta separación me permitió mantener las reglas de conversación en Laravel y concentrar las diferencias entre proveedores en la API de Python.
+Así pude separar las reglas de conversación en Laravel de las diferencias entre proveedores en la API de Python.
+
+### [Análisis de imágenes](https://github.com/DanlexSV/DataAnalysis)
+
+**Abril de 2025 – junio de 2025** · Python, OpenCV, pandas, NumPy, Matplotlib y Seaborn
+
+Comparé la intensidad de los píxeles y la distribución del color en imágenes creadas por personas y por IA.
+
+Estudié las dimensiones de las imágenes y comprobé los valores ausentes y los registros duplicados. Calculé la media y la desviación estándar de los canales rojo, verde y azul. Comparé pares de imágenes y la variación dentro de cada grupo con histogramas y diagramas de caja.
+
+[Código del análisis](https://github.com/DanlexSV/DataAnalysis/blob/main/main.py) · [Gráficos generados](https://github.com/DanlexSV/DataAnalysis/tree/main/GraficsGenerated)
 
 ## Experiencia profesional
 
@@ -35,49 +44,47 @@ Esta separación me permitió mantener las reglas de conversación en Laravel y 
 
 **Full Stack Developer PHP** · Junio de 2022 – actualidad · Automoción
 
-Desarrollo y mantengo aplicaciones para concesionarios con **PHP, Symfony 3, MySQL y Docker**.
+Desarrollo APIs con Symfony 3 y resuelvo incidencias con QA. Desde 2026 colaboro en microservicios con RabbitMQ y CQRS.
 
-- Creo y consumo APIs para intercambiar datos entre las aplicaciones de los concesionarios y otros servicios.
-- Refactorizo código para mejorar el rendimiento y colaboro con el equipo de QA en la resolución de incidencias en producción.
-- Desde 2026 participo en el desarrollo de microservicios con **RabbitMQ** para la mensajería y **CQRS** para separar las operaciones de lectura y escritura. Aplico principios SOLID y de arquitectura limpia.
-
-### Desarrollo freelance
-
-**Aplicaciones web e integraciones** · Octubre de 2024 – mayo de 2025
-
-Integré sistemas CRM y pagos con **Stripe** mediante APIs REST y webhooks. Desarrollé módulos en Laravel y Filament con MySQL y colaboré en la conexión del backend con interfaces de Vue 3 y React.
+- Desarrollo y mantengo aplicaciones para concesionarios con **PHP, Symfony 3, MySQL y Docker**.
+- Creo y consumo APIs para intercambiar datos entre las aplicaciones de los concesionarios y otros servicios. Refactorizo código para mejorar el rendimiento y colaboro con QA en la resolución de incidencias en producción.
+- Uso **RabbitMQ** para la mensajería y **CQRS** para separar las operaciones de lectura y escritura. Aplico principios SOLID y de arquitectura limpia.
 
 ### ItegGO Consulting
 
-**QA Tester en prácticas** · Marzo de 2022 – junio de 2022 · Proyecto NDC de Iberia
+**QA Tester en prácticas** · Marzo de 2022 – junio de 2022 · Consultoría
 
-Automaticé con **Groovy** pruebas del proceso de compra de vuelos. Validé los mensajes XML que intercambiaban los servicios SOAP y comprobé las correcciones de las incidencias detectadas.
+Automaticé con Groovy pruebas de compra de vuelos de Iberia (NDC). Validé mensajes XML de servicios SOAP y verifiqué correcciones.
+
+## Experiencia freelance
+
+### CRM y pagos
+
+**Aplicaciones web e integraciones** · Octubre de 2024 – mayo de 2025 · Pagos en línea
+
+Integré CRM y pagos con Stripe mediante APIs REST y webhooks. Desarrollé módulos en Laravel y Filament con MySQL.
+
+Colaboré en la integración del backend con interfaces de Vue 3 y React.
 
 ## Proyectos
 
-### Análisis de imágenes creadas por personas y por IA
-
-**Abril de 2025 – junio de 2025** · Python, OpenCV, pandas, NumPy, Matplotlib y Seaborn
-
-Estudié cómo variaban las dimensiones, la intensidad de los píxeles y la distribución del color entre los dos grupos de imágenes. Comprobé los valores ausentes y los registros duplicados antes de comparar las muestras.
-
-Calculé la media y la desviación estándar de los canales rojo, verde y azul. Usé histogramas y diagramas de caja para comparar tanto pares de imágenes como la variación dentro de cada grupo.
-
-[Código del análisis](https://github.com/DanlexSV/DataAnalysis/blob/main/main.py) · [Gráficos generados](https://github.com/DanlexSV/DataAnalysis/tree/main/GraficsGenerated)
-
-### Coordenadas de los municipios de Madrid
+### [Datos de Madrid](https://github.com/DanlexSV/scraping-madrid-coords)
 
 **Diciembre de 2025** · Python, Requests y Beautiful Soup
 
-Automaticé la extracción de coordenadas de **179 municipios** de la Comunidad de Madrid. El programa recorre las páginas de resultados, extrae el nombre de cada municipio y convierte la latitud y la longitud a valores numéricos. Descarta las filas que no puede interpretar y reúne los datos en un CSV.
+Automaticé la extracción de coordenadas de 179 municipios de Madrid y las reuní en un CSV.
+
+El programa recorre las páginas de resultados, extrae el nombre de cada municipio y convierte la latitud y la longitud a valores numéricos. Descarta las filas que no puede interpretar.
 
 [Cuaderno de Python](https://github.com/DanlexSV/scraping-madrid-coords/blob/main/Scrap_Coordenadas_Madrid.ipynb) · [CSV con los 179 municipios](https://github.com/DanlexSV/scraping-madrid-coords/blob/main/pueblos_madrid_coords.csv)
 
-### Riego automático
+### [Riego automático](https://github.com/DanlexSV/system-irrigation-controller)
 
 **Mayo de 2025 – junio de 2025** · C++, Arduino y HTTP
 
-Programé un controlador que convierte la lectura del sensor de humedad en un porcentaje. Cuando la humedad del suelo baja del **40 %**, el dispositivo consulta una API para decidir si debe regar y durante cuánto tiempo. El controlador acciona la bomba mediante un relé y registra el riego.
+Programé un controlador que consulta una API para decidir si regar cuando la humedad baja del 40 %.
+
+El dispositivo convierte la lectura del sensor de humedad del suelo en un porcentaje. La API indica si debe regar y durante cuánto tiempo. El controlador acciona la bomba mediante un relé y registra el riego.
 
 [Código del controlador](https://github.com/DanlexSV/system-irrigation-controller/blob/main/main/main.ino)
 
@@ -93,28 +100,37 @@ Programé un controlador que convierte la lectura del sensor de humedad en un po
 
 **Universidad Europea** · Octubre de 2022 – junio de 2026
 
+En White Camel desarrollé una API con Java y Spring Boot y la conecté con React. El equipo superó las 106 pruebas de backend.
+
 **White Camel** · Febrero de 2026 – junio de 2026
 
-En este proyecto académico de educación gamificada desarrollé una API REST con **Java 17, Spring Boot y PostgreSQL**. Implementé el control de acceso por roles, la validación de datos y la gestión centralizada de errores. Conecté la API con la interfaz en React y TypeScript. El equipo superó las **106 pruebas de backend**.
+En este proyecto académico de educación gamificada desarrollé la API REST con **Java 17, Spring Boot y PostgreSQL**. Implementé el control de acceso por roles, la validación de datos y la gestión centralizada de errores. Conecté la API con la interfaz en React y TypeScript.
 
 ### Técnico Superior en Desarrollo de Aplicaciones Multiplataforma
 
 **Teide IV** · Agosto de 2020 – junio de 2022
 
-Ciclo formativo de grado superior centrado en programación, bases de datos y desarrollo de aplicaciones móviles.
+Ciclo de grado superior en programación, bases de datos y desarrollo de aplicaciones móviles.
 
 ## Tecnologías
 
 | Área | Herramientas y conocimientos |
 | --- | --- |
 | Agentes de IA | Codex, Claude, Codex CLI y Gemini |
-| Integración de modelos | APIs de OpenAI, Google (Gemini) y xAI (Grok), discord.py, gestión de turnos y estado conversacional |
-| Backend e integraciones | Python, FastAPI, PHP 8, Symfony, Laravel, Filament, Java 17, Spring Boot, REST, SOAP y webhooks |
-| Datos y mensajería | SQL, MySQL, PostgreSQL y RabbitMQ |
-| Análisis de datos e imágenes | OpenCV, pandas, NumPy, Matplotlib y Seaborn |
-| Arquitectura y calidad | Microservicios, CQRS, SOLID, Clean Architecture, JUnit y pruebas de extremo a extremo |
-| Frontend y móvil | TypeScript, React, Vue 3, Kotlin y Firebase |
-| Entornos y despliegue | Git, Docker, Kubernetes, Linux, Apache y CI/CD |
+| Lenguajes | Python, PHP, Java y TypeScript |
+| Backend y APIs | FastAPI, Laravel, Symfony, Spring Boot, API REST y RabbitMQ |
+| Frontend | React y Vue.js |
+| Datos y análisis | MySQL, PostgreSQL, SQL y OpenCV |
+| DevOps | Git, Docker, Linux y Kubernetes |
+
+### Otras competencias
+
+- **Integración de modelos.** APIs de OpenAI, Google (Gemini) y xAI (Grok), discord.py, gestión de turnos y estado conversacional.
+- **Backend e integraciones.** PHP 8, Filament, Java 17, SOAP y webhooks.
+- **Análisis de datos e imágenes.** pandas, NumPy, Matplotlib y Seaborn.
+- **Arquitectura y calidad.** Microservicios, CQRS, SOLID, Clean Architecture, JUnit y pruebas de extremo a extremo.
+- **Frontend y móvil.** Vue 3, Kotlin y Firebase.
+- **Entornos y despliegue.** Apache y CI/CD.
 
 ## Idiomas
 
