@@ -6,7 +6,9 @@ Madrid, España · Híbrido en Madrid o remoto · Preaviso de 15 días
 
 [daniel.silva.v.dev@gmail.com](mailto:daniel.silva.v.dev@gmail.com) · 689 93 12 99 · [LinkedIn](https://www.linkedin.com/in/danielsilvav/) · [GitHub](https://github.com/DanlexSV)
 
-Desarrollo software para concesionarios desde 2022. Uso agentes de IA para planificar e implementar cambios, refactorizar código, crear pruebas y documentar. Reviso cada cambio antes de integrarlo.
+Desarrollo software para concesionarios en Imaweb desde 2022. Uso agentes de IA para planificar e implementar cambios, refactorizar código, crear pruebas y documentar. Reviso cada cambio antes de integrarlo.
+
+[Ver en la web](https://danlexsv.github.io/Resume/) · [PDF de presentación](https://danlexsv.github.io/Resume/CV.pdf) · [PDF completo](https://danlexsv.github.io/Resume/CV-completo.pdf)
 
 [IA aplicada](#ia-aplicada) · [Experiencia](#experiencia-profesional) · [Freelance](#experiencia-freelance) · [Proyectos](#proyectos) · [Formación](#formación) · [Tecnologías](#tecnologías) · [Idiomas](#idiomas)
 
